@@ -1,0 +1,48 @@
+{
+  "_comment": "Fictional example company. Replace every field with your own.",
+  "company": "Tiffinly",
+  "one_liner": "Home-cooked meals, delivered daily, by subscription",
+  "currency": "USD",
+  "summary": "Tiffinly connects people living away from home with neighbourhood home cooks for two hot meals a day, on one monthly subscription. 412 paying subscribers in Bengaluru, growing 21% a month.",
+  "problem": [
+    "Millions of working professionals and students in Indian metros live away from family and eat restaurant delivery every day.",
+    "Restaurant food is expensive, oily and inconsistent; local tiffin services run on WhatsApp and are unreliable."
+  ],
+  "solution": [
+    "A subscription for daily home-style meals from vetted neighbourhood cooks.",
+    "We handle orders, payments, quality checks and delivery; cooks get a predictable monthly income."
+  ],
+  "why_now": [
+    "UPI made small recurring payments frictionless",
+    "Hybrid work brought people back to metro offices, living away from home"
+  ],
+  "market": "We start with working professionals in Bengaluru and expand to the top 8 metros.",
+  "traction": [
+    "412 paying subscribers, +21% month over month",
+    "61% of subscribers still active after 3 months"
+  ],
+  "competition": "Food delivery platforms optimise for restaurants and one-off orders. WhatsApp tiffin services have no reliability or payments.",
+  "business_model": "We keep 18% of each subscription. Average subscriber pays about $70 a month.",
+  "gtm": [
+    "Apartment and PG-housing communities, one neighbourhood at a time",
+    "Referral credit: one free week per referred subscriber",
+    "Corporate lunch plans for offices of 50-500 people"
+  ],
+  "team": [
+    "Karthik (CEO): software engineer, built and scaled two consumer products",
+    "Co-founder (COO): ran a cloud kitchen for two years"
+  ],
+  "financials": "",
+  "raise": 1000000,
+  "instrument": "on a post-money SAFE",
+  "use_of_funds": {
+    "engineering": 400000,
+    "growth": 350000,
+    "operations": 170000,
+    "buffer": 80000
+  },
+  "contact": "founders@tiffinly.example",
+  "milestones": [
+    "Milestone: 5,000 subscribers in 3 cities in 18 months"
+  ]
+}
