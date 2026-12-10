@@ -1,0 +1,16 @@
+{
+  "company": "Tiffinly",
+  "currency": "USD",
+  "sender": "Karthik",
+  "tldr": "Crossed 400 paying subscribers and launched in HSR Layout. Delivery delays are our biggest problem; fix in progress.",
+  "cash_month_end": {"2026-08": 1012000, "2026-09": 978500, "2026-10": 941000, "2026-11": 902300},
+  "raises": {},
+  "kpis": [
+    {"name": "Paying subscribers", "unit": "count", "values": {"2026-08": 210, "2026-09": 268, "2026-10": 341, "2026-11": 412}, "goal": 450},
+    {"name": "MRR", "unit": "money", "values": {"2026-08": 9100, "2026-09": 11800, "2026-10": 15100, "2026-11": 18400}, "goal": 20000},
+    {"name": "Month-3 retention", "unit": "pct", "values": {"2026-09": 54.0, "2026-10": 58.5, "2026-11": 61.0}}
+  ],
+  "highlights": ["Launched in HSR Layout; 90 sign-ups in the first two weeks", "Hired our second engineer"],
+  "lowlights": ["On-time delivery fell to 88% (goal 95%) after the kitchen partner change"],
+  "asks": ["Intros to cloud-kitchen operators in Koramangala", "A senior ops hire who has scaled last-mile delivery"]
+}
