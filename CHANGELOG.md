@@ -30,4 +30,4 @@ All notable changes to this project are documented here. The format follows
 - India support: INR formatting and parsing (lakh, crore), FEMA and CCPS rules, India data room.
 - Approval-gated outreach with guardrails enforced in code and RFC 5545 calendar invites.
 - Live browser demo on GitHub Pages.
-- Worked example (Tiffinly), CI on Python 3.9-3.13 across Linux, macOS and Windows.
+- Worked example (Tiffinly), CI on Python 3.10-3.13 across Linux, macOS and Windows.

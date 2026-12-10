@@ -158,7 +158,7 @@ the other way round:
 - **Word-boundary matching everywhere.** "fee" does not match "feedback", "pan" does not match
   "company". Small things, but they are what make keyword tools wrong.
 - **Deterministic.** The same inputs give the same outputs, to the cent, on every machine.
-- **Tested.** 100+ unit tests, run in CI on Python 3.9-3.13 (Linux) plus macOS and Windows, including the cases
+- **Tested.** 100+ unit tests, run in CI on Python 3.10-3.13 (Linux) plus macOS and Windows, including the cases
   that usually break: a pool already big enough, an exit below the preference, a participation cap,
   quoted email history, RFC 5545 line folding, raises that are not negative burn.
 
