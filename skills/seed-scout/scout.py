@@ -154,7 +154,7 @@ def analyze(reviews, quotes=3):
             "untagged_negative": sum(1 for r in neg if not themes_of(r.get("title", "") + " " + r.get("text", "")))}
 
 
-def render(app, res):
+def render(app, res, top=8):
     lines = ["## %s" % app.get("name", app.get("id"))]
     if app.get("rating"):
         lines.append("Store rating %.1f from %s ratings. Sample: %d most recent reviews, avg %.2f, %d negative (1-2 stars)." % (
@@ -164,7 +164,7 @@ def render(app, res):
     lines.append("")
     lines.append("| weak point | negative reviews | share | 95% CI | trend |")
     lines.append("| --- | --- | --- | --- | --- |")
-    for t in res["themes"][:8]:
+    for t in res["themes"][:top]:
         lines.append("| %s | %d | %.0f%% | %.0f-%.0f%% | %s |" % (t["theme"], t["count"], t["share"] * 100,
                      t["ci_low"] * 100, t["ci_high"] * 100, t["trend"]))
     lines.append("")
@@ -192,6 +192,7 @@ def main(argv=None):
     an.add_argument("--from-file")
     an.add_argument("--json", action="store_true")
     an.add_argument("--write", action="store_true")
+    an.add_argument("--top", type=int, default=8, help="themes to show per app")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "search":
@@ -215,7 +216,7 @@ def main(argv=None):
         if a.json:
             print(json.dumps([{"app": ap_, "result": r} for ap_, r in results], indent=2))
         else:
-            report = "# Competitor weak points\n\n" + "\n\n".join(render(ap_, r) for ap_, r in results) + "\n"
+            report = "# Competitor weak points\n\n" + "\n\n".join(render(ap_, r, a.top) for ap_, r in results) + "\n"
             print(report)
             if a.write:
                 os.makedirs("seed", exist_ok=True)
