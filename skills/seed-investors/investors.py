@@ -17,7 +17,7 @@ Scoring (0-100, every point explained)
 
 The finder only reads public data you or Claude collected (firm sites, press, SEC EDGAR).
 It never logs in anywhere and never scrapes LinkedIn.
-Exit codes: 0 ok, 2 bad input, 4 network error.
+Exit codes: 0 ok, 1 check found issues, 2 bad input, 4 network error.
 """
 
 import argparse
@@ -226,7 +226,7 @@ def main(argv=None):
             for i in issues:
                 print("- " + i)
             print("%d investors, %d issues" % (len(rows), len(issues)))
-            return 0
+            return 1 if issues else 0
         with open(a.profile) as fh:
             profile = json.load(fh)
         today = dt.date.fromisoformat(a.today) if a.today else None
