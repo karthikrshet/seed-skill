@@ -1,8 +1,8 @@
 # Seed Skill
 
-**Twelve Claude skills that take a startup from idea to funded.** Competitor research, market
+**Thirteen Claude skills that take a startup from idea to funded.** Competitor research, market
 sizing, a 36-month model with scenarios, the business plan, the pitch deck, investor ranking,
-approval-gated outreach, pitch coaching, term sheet and cap table math, the data room, monthly
+investor contact finding, approval-gated outreach, pitch coaching, term sheet and cap table math, the data room, monthly
 investor updates and a YC application reviewer. Built for founders in the US and India.
 
 [![CI](https://github.com/karthikrshet/seed-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/karthikrshet/seed-skill/actions/workflows/ci.yml)
@@ -27,7 +27,7 @@ stopped.
 ## Contents
 
 - [Install](#install)
-- [The twelve skills](#the-twelve-skills)
+- [The thirteen skills](#the-thirteen-skills)
 - [How they fit together](#how-they-fit-together)
 - [Quick start](#quick-start)
 - [Why the numbers are trustworthy](#why-the-numbers-are-trustworthy)
@@ -70,7 +70,7 @@ Requirements: Python 3.8+. The SEC search needs your name and email in `SEC_USER
 SEC requires. To send email and book calls, connect Gmail and Google Calendar in Claude and set
 their send tools to **Needs approval**.
 
-## The twelve skills
+## The thirteen skills
 
 | command | job | what it does |
 | --- | --- | --- |
@@ -80,6 +80,7 @@ their send tools to **Needs approval**.
 | `/seed-plan` | Business Planner | The nine-section plan from your own words, cross-checked: the raise matches the model, use of funds adds up, year-3 revenue fits inside the SOM, traction claims match your metrics. |
 | `/seed-deck` | Pitch Deck Designer | A 12-slide, self-contained HTML deck (no external fonts or scripts) that presents full-screen and prints one slide per page to PDF. Lints word count and missing numbers. |
 | `/seed-investors` | Investor Finder | Ranks investors 0-100 with every point explained (sector, stage, check size, geography, recent activity, lead, warm intro) and penalties for conflicts and unsourced facts. SEC Form D search for new funds. |
+| `/seed-contacts` | Contact Finder | Finds how each investor wants to be pitched, from what they publish: the fund's application form, a pitch@ address on its own site, or its contact page, each with the URL it came from. Never guesses addresses. |
 | `/seed-outreach` | The Closer | Personalised drafts, batch approval, recorded sends, business-day follow-ups, reply triage, RFC 5545 calendar invites. Guardrails enforced in code. |
 | `/seed-coach` | Pitch Coach | 46 hard questions plus questions generated from your own weak spots, a 10-point answer rubric and a call prep sheet. |
 | `/seed-terms` | Term Sheet Reader | Post- and pre-money SAFEs, priced rounds with the option-pool shuffle solved exactly, exit waterfalls with preferences and participation caps, and a 20-rule term sheet scanner. |
@@ -95,7 +96,7 @@ this round", "follow up with everyone who hasn't replied") and Claude picks the 
 ```
 scout ──► market ──► model ──► plan ──► deck              the story and the numbers
                                 │
-investors ──► outreach ──► coach                          the raise
+investors ──► contacts ──► outreach ──► coach             the raise
                                 │
                      terms ──► dataroom                   when an investor says yes
                                 │
