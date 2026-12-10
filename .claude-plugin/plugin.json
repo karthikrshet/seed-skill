@@ -1,0 +1,14 @@
+{
+  "name": "seed-skill",
+  "description": "12 Claude skills to take a startup from idea to funded: competitor research, market sizing, a 36-month model with scenarios, business plan, pitch deck, investor ranking, approval-gated outreach, pitch coaching, term sheet and cap table math, data room, investor updates and a YC application reviewer. US and India.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Karthik Rajesh Shet",
+    "url": "https://karthikshet.com"
+  },
+  "homepage": "https://karthikrshet.github.io/seed-skill/",
+  "repository": "https://github.com/karthikrshet/seed-skill",
+  "license": "MIT",
+  "keywords": ["claude-code", "claude-skills", "startups", "fundraising", "venture-capital", "pitch-deck", "safe", "cap-table", "india", "y-combinator"],
+  "skills": "./skills/"
+}
