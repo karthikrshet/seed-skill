@@ -68,12 +68,14 @@ def tailored(seed_dir="seed"):
     return [{"id": "t%d" % i, "category": c, "q": q, "difficulty": d, "tailored": True} for i, (c, q, d) in enumerate(qs, 1)]
 
 
-def drill(n=10, category=None, seed=None, seed_dir="seed"):
+def drill(n=10, category=None, seed=None, seed_dir="seed", difficulty=None):
     with open(BANK) as fh:
         bank = json.load(fh)
     qs = tailored(seed_dir) + bank
     if category:
         qs = [q for q in qs if q["category"] == category]
+    if difficulty:
+        qs = [q for q in qs if q["difficulty"] >= difficulty]
     rnd = random.Random(seed)
     tailored_q = [q for q in qs if q.get("tailored")]
     rest = [q for q in qs if not q.get("tailored")]
@@ -124,13 +126,15 @@ def main(argv=None):
     d.add_argument("--category")
     d.add_argument("--seed", type=int)
     d.add_argument("--json", action="store_true")
+    d.add_argument("--difficulty", type=int, choices=[1, 2, 3], help="only questions at least this hard")
     g = sub.add_parser("grade")
     g.add_argument("answer")
     g.add_argument("--question")
+    g.add_argument("--json", action="store_true")
     sub.add_parser("prep")
     a = ap.parse_args(argv)
     if a.cmd == "drill":
-        qs = drill(a.n, a.category, a.seed)
+        qs = drill(a.n, a.category, a.seed, difficulty=a.difficulty)
         if a.json:
             print(json.dumps(qs, indent=2))
         for i, q in enumerate(qs if not a.json else [], 1):
@@ -140,6 +144,9 @@ def main(argv=None):
                 print("      tip: %s" % q["tip"])
     elif a.cmd == "grade":
         r = grade(a.answer, a.question)
+        if a.json:
+            print(json.dumps(r, indent=2))
+            return 0
         print("score %d/10 (%d words)" % (r["score"], r["words"]))
         for n in r["notes"]:
             print("  - " + n)
