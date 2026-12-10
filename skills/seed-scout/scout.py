@@ -194,6 +194,9 @@ def main(argv=None):
     an.add_argument("--write", action="store_true")
     an.add_argument("--top", type=int, default=8, help="themes to show per app")
     a = ap.parse_args(argv)
+    if not re.fullmatch(r"[a-zA-Z]{2}", getattr(a, "country", "us") or ""):
+        print("error: --country must be a 2-letter store code like us, in, gb", file=sys.stderr)
+        return 2
     try:
         if a.cmd == "search":
             for r in search(a.term, a.country, a.limit):
