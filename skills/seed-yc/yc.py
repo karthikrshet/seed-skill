@@ -71,7 +71,7 @@ def review_answer(key, text, lo, hi, rules):
     words = re.findall(r"\S+", text)
     wc = len(words)
     if not text:
-        return {"key": key, "score": 0, "words": 0, "issues": ["Missing answer."]}
+        return {"key": key, "score": 0, "words": 0, "chars": 0, "issues": ["Missing answer."]}
     if rules.get("max_chars") and len(text) > rules["max_chars"]:
         issues.append("Over the %d-character limit (%d). Cut words, not meaning." % (rules["max_chars"], len(text)))
         score -= 50
@@ -131,6 +131,7 @@ def main(argv=None):
     r = sub.add_parser("review")
     r.add_argument("file")
     r.add_argument("--json", action="store_true")
+    r.add_argument("--min-score", type=int, help="exit 1 when readiness is below this")
     a = ap.parse_args(argv)
     if a.cmd == "template":
         print(template())
@@ -141,19 +142,21 @@ def main(argv=None):
     except FileNotFoundError as exc:
         print("error: %s" % exc, file=sys.stderr)
         return 2
+    below = a.min_score is not None and res["overall"] < a.min_score
     if a.json:
         print(json.dumps(res, indent=2))
-        return 0
+        return 1 if below else 0
     print("Readiness: %d/100\n" % res["overall"])
     for r in res["answers"]:
-        print("%-12s %3d  (%d words)" % (r["key"], r["score"], r["words"]))
+        size = "%d chars" % r["chars"] if r["key"] == "one_liner" else "%d words" % r["words"]
+        print("%-12s %3d  (%s)" % (r["key"], r["score"], size))
         for i in r["issues"]:
             print("               - " + i)
     if res["top_fixes"]:
         print("\nFix first:")
         for f in res["top_fixes"]:
             print("  " + f)
-    return 0
+    return 1 if below else 0
 
 
 if __name__ == "__main__":
