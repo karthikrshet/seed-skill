@@ -102,3 +102,10 @@ class Model(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Formatting(unittest.TestCase):
+    def test_inr_grouping(self):
+        self.assertEqual(m.fmt(12345678, "INR"), "₹1,23,45,678")
+        self.assertEqual(m.fmt(999, "INR"), "₹999")
+        self.assertEqual(m.fmt(-1500, "USD"), "-$1,500")

@@ -50,3 +50,13 @@ class Updates(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Plain(unittest.TestCase):
+    def test_plain_has_no_markdown(self):
+        text, _ = u.write(EX)
+        plain = u.to_plain(text)
+        self.assertNotIn("|", plain)
+        self.assertNotIn("## ", plain)
+        self.assertIn("NUMBERS", plain)
+        self.assertIn("MRR:", plain)

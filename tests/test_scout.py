@@ -54,3 +54,16 @@ class Scout(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Cli(unittest.TestCase):
+    def test_country_validation(self):
+        import io
+        from contextlib import redirect_stderr
+        with redirect_stderr(io.StringIO()):
+            self.assertEqual(sc.main(["analyze", "1", "--country", "india"]), 2)
+
+    def test_top_limits_rows(self):
+        app = read_json(fixture("scout-reviews.json"))[0]
+        md = sc.render(app, sc.analyze(app["reviews"]), top=2)
+        self.assertEqual(sum(1 for line in md.splitlines() if line.startswith("| ") and "---" not in line), 3)
