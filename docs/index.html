@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seed Skill: live demo</title>
+<meta name="description" content="Interactive demo of Seed Skill: a 36-month startup model, SAFE and priced-round dilution, exit waterfall and market sizing. Runs entirely in your browser.">
+<style>
+:root{--bg:#0d0f13;--panel:#151821;--panel2:#1b1f2a;--line:#272c38;--fg:#e9ecf1;--muted:#98a1b0;--accent:#7dd3a8;--accent2:#8fb4ff;--warn:#f0b35b;--bad:#ef7d7d;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent2)}
+header{max-width:1120px;margin:0 auto;padding:48px 24px 8px}
+.kicker{font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.02em}
+.lede{color:var(--muted);max-width:70ch;font-size:17px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600;background:var(--panel)}
+.btn.primary{background:var(--accent);color:#0b1410;border-color:var(--accent)}
+code.inline{font:13px var(--mono);background:var(--panel2);padding:2px 6px;border-radius:6px}
+main{max-width:1120px;margin:0 auto;padding:12px 24px 64px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:28px 0 20px}
+.tab{background:none;border:0;color:var(--muted);font:600 14px inherit;padding:10px 14px;cursor:pointer;border-bottom:2px solid transparent;font-family:inherit}
+.tab[aria-selected=true]{color:var(--fg);border-color:var(--accent)}
+.pane{display:none}.pane.on{display:grid;grid-template-columns:330px 1fr;gap:20px}
+@media(max-width:860px){.pane.on{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 12px;font-size:14px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.row output{font:13px var(--mono);color:var(--fg)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],input[type=text],select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:8px 10px;font:14px var(--mono)}
+.seg{display:flex;background:var(--panel2);border-radius:9px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;color:var(--muted);padding:7px;border-radius:7px;cursor:pointer;font:600 13px inherit;font-family:inherit}
+.seg button.on{background:var(--line);color:var(--fg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--panel2);border-radius:10px;padding:12px}
+.kpi .v{font:600 20px var(--mono)}.kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+.good{color:var(--accent)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td{font-family:var(--mono)}td:first-child{font-family:inherit}
+svg.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.flags{margin:12px 0 0;padding-left:18px;color:var(--warn);font-size:14px}
+.note{color:var(--muted);font-size:12px;margin-top:12px}
+.bar{height:10px;border-radius:5px;background:var(--panel2);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--accent)}
+section.skills{margin-top:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.skill b{font-family:var(--mono);color:var(--accent);font-size:13px}
+.skill p{margin:6px 0 0;color:var(--muted);font-size:14px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font:13px/1.55 var(--mono);color:#cfd6e2}
+footer{max-width:1120px;margin:0 auto;padding:24px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Seed Skill &middot; live demo</div>
+  <h1>Raise your seed round with Claude.</h1>
+  <p class="lede">Twelve Claude skills that research competitors, size the market, model 36 months, write the plan and the deck, rank investors, run approval-gated outreach, coach the call, check the term sheet and keep investors updated. This page runs four of the calculators right in your browser, with the same math as the Python tools.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/karthikrshet/seed-skill">View on GitHub</a>
+    <a class="btn" href="#install">Install in Claude</a>
+  </div>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-pane="model">36-month model</button>
+    <button class="tab" role="tab" aria-selected="false" data-pane="round">SAFE and priced round</button>
+    <button class="tab" role="tab" aria-selected="false" data-pane="waterfall">Exit waterfall</button>
+    <button class="tab" role="tab" aria-selected="false" data-pane="market">Market size</button>
+  </div>
+
+  <!-- MODEL -->
+  <div class="pane on" id="pane-model">
+    <div class="card">
+      <h3>Assumptions</h3>
+      <div class="seg" id="bm"><button class="on" data-v="saas">SaaS</button><button data-v="marketplace">Marketplace</button></div>
+      <div class="seg" id="scn" style="margin-top:8px"><button data-v="bear">Bear</button><button class="on" data-v="base">Base</button><button data-v="bull">Bull</button></div>
+      <div id="model-inputs"></div>
+    </div>
+    <div>
+      <div class="kpis" id="model-kpis"></div>
+      <div class="card"><h3>Revenue and cash, monthly</h3><div id="model-chart"></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>Monthly revenue</span><span><i style="background:var(--accent2)"></i>Cash</span></div>
+        <ul class="flags" id="model-flags"></ul>
+        <p class="note">Projections from your own assumptions: a plan, not a forecast. The CLI adds a hiring plan, staged raises and a sensitivity tornado.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROUND -->
+  <div class="pane" id="pane-round">
+    <div class="card">
+      <h3>Round</h3>
+      <label>Pre-money valuation ($)</label><input type="number" id="r-pre" value="8000000" step="100000">
+      <label>New money raised ($)</label><input type="number" id="r-raise" value="2000000" step="100000">
+      <label>Option pool target, % post-money</label><input type="number" id="r-pool" value="10" step="1">
+      <label>Founder shares + granted options</label><input type="number" id="r-shares" value="9000000" step="100000">
+      <label>Existing unissued pool</label><input type="number" id="r-unissued" value="0" step="100000">
+      <h3 style="margin-top:20px">Post-money SAFE</h3>
+      <label>Investment ($)</label><input type="number" id="r-safe-inv" value="500000" step="50000">
+      <label>Post-money cap ($)</label><input type="number" id="r-safe-cap" value="10000000" step="500000">
+      <label>Discount (%)</label><input type="number" id="r-safe-disc" value="20" step="5">
+    </div>
+    <div>
+      <div class="kpis" id="round-kpis"></div>
+      <div class="card"><h3>Pro-forma cap table</h3><table id="round-table"></table>
+        <p class="note">The pool top-up is carved out of the pre-money (the option-pool shuffle), so existing holders pay for it. The SAFE converts at the lower of its cap price and the discount price; all three are solved together. Not legal advice.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WATERFALL -->
+  <div class="pane" id="pane-waterfall">
+    <div class="card">
+      <h3>Preferred terms</h3>
+      <label>Common shares</label><input type="number" id="w-common" value="8000000" step="100000">
+      <label>Preferred shares</label><input type="number" id="w-pref" value="2000000" step="100000">
+      <label>Invested by preferred ($)</label><input type="number" id="w-inv" value="2000000" step="100000">
+      <label>Liquidation preference multiple</label><input type="number" id="w-mult" value="1" step="0.5" min="1">
+      <label>Participation</label>
+      <div class="seg" id="w-part"><button class="on" data-v="none">Non-participating</button><button data-v="full">Participating</button><button data-v="cap">Capped 3x</button></div>
+    </div>
+    <div>
+      <div class="card"><h3>Who gets what</h3><table id="w-table"></table>
+        <p class="note">Non-participating preferred takes the larger of its preference or its as-converted share. Participating preferred takes both. Try a 2x participating preference at a small exit to see why founders push back.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARKET -->
+  <div class="pane" id="pane-market">
+    <div class="card">
+      <h3>Bottom-up</h3>
+      <label>Customers you can reach</label><input type="number" id="m-units" value="1200000" step="50000">
+      <label>Price per customer per year ($)</label><input type="number" id="m-price" value="700" step="10">
+      <h3 style="margin-top:20px">Top-down</h3>
+      <label>Category spend per year ($)</label><input type="number" id="m-base" value="8000000000" step="100000000">
+      <label>Share in your geography (%)</label><input type="number" id="m-f1" value="70">
+      <label>Share in your segment (%)</label><input type="number" id="m-f2" value="15">
+      <label>SOM share of SAM in 5 years (%)</label><input type="number" id="m-som" value="3" step="0.5">
+    </div>
+    <div>
+      <div class="kpis" id="m-kpis"></div>
+      <div class="card"><h3>Triangulation</h3><div id="m-tri"></div><ul class="flags" id="m-flags"></ul>
+        <p class="note">The CLI adds low-high ranges on every input, a source on every number, and flags placeholder sources.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="skills">
+    <h2>The twelve skills</h2>
+    <div class="grid" id="skills"></div>
+  </section>
+
+  <section id="install" style="margin-top:40px">
+    <h2>Install</h2>
+    <p class="lede">Paste the repo link into Claude and say "install skill", or in Claude Code:</p>
+<pre>/plugin marketplace add karthikrshet/seed-skill
+/plugin install seed-skill@seed-skill</pre>
+    <p class="lede">Or copy the folders: <code class="inline">cp -r seed-skill/skills/seed-* ~/.claude/skills/</code>. Python 3.8+, nothing to pip install.</p>
+  </section>
+</main>
+<footer>MIT licensed. Built by <a href="https://karthikshet.com">Karthik Rajesh Shet</a>. Not legal, tax or investment advice. Numbers on this page are illustrative defaults for a fictional company.</footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const fmt=(x,d=0)=>(x<0?"-":"")+"$"+Math.abs(x).toLocaleString("en-US",{maximumFractionDigits:d});
+const short=x=>{const a=Math.abs(x),s=x<0?"-":"";for(const[d,u]of[[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]])if(a>=d)return s+"$"+(a/d).toFixed(1).replace(/\.0$/,"")+u;return s+"$"+a.toFixed(0)};
+const pct=(x,d=1)=>(x*100).toFixed(d)+"%";
+const num=id=>parseFloat($(id).value)||0;
+
+/* tabs */
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b===t));
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="pane-"+t.dataset.pane));
+});
+function seg(id,cb){const el=$(id);el.querySelectorAll("button").forEach(b=>b.onclick=()=>{el.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));cb(b.dataset.v)});return()=>el.querySelector(".on").dataset.v}
+
+/* ---------------- model (port of skills/seed-model/model.py) ---------------- */
+const SCEN={bear:{growth:.6,churn:1.4,cac:1.3,price:.9},base:{growth:1,churn:1,cac:1,price:1},bull:{growth:1.3,churn:.8,cac:.85,price:1.05}};
+const FIELDS=[
+ ["cash","Starting cash incl. raise",1000000,0,5000000,50000,v=>short(v)],
+ ["new1","New customers, month 1",40,1,1000,1,v=>v],
+ ["growth","New-customer growth / month",12,0,40,1,v=>v+"%"],
+ ["churn","Monthly churn",3,0,20,.5,v=>v+"%"],
+ ["price","ARPA / month (SaaS) or order value",120,1,1000,1,v=>"$"+v],
+ ["margin","Gross margin (SaaS) or take rate",80,1,100,1,v=>v+"%"],
+ ["cac","CAC",600,0,5000,10,v=>"$"+v],
+ ["opex","Fixed costs / month (team + opex)",45000,0,300000,1000,v=>short(v)],
+];
+$("#model-inputs").innerHTML=FIELDS.map(([k,l,v,mn,mx,st,f])=>`<label><span class="row"><span>${l}</span><output id="o-${k}">${f(v)}</output></span></label><input type="range" id="i-${k}" min="${mn}" max="${mx}" step="${st}" value="${v}">`).join("");
+FIELDS.forEach(([k,,,,,,f])=>$("#i-"+k).addEventListener("input",e=>{$("#o-"+k).textContent=f(+e.target.value);runModel()}));
+const getBM=seg("#bm",()=>runModel()),getScn=seg("#scn",()=>runModel());
+
+function model(a,sc){
+  const s=SCEN[sc],churn=Math.min(.99,a.churn/100*s.churn),cac=a.cac*s.cac;
+  let rev_pc,gp_pc;
+  if(a.bm==="saas"){rev_pc=a.price*s.price;gp_pc=rev_pc*a.margin/100}
+  else{const orders=4;rev_pc=orders*a.price*s.price*a.margin/100;gp_pc=rev_pc-orders*.2}
+  let cash=a.cash,cust=0,neu=a.new1;const rows=[];
+  for(let i=0;i<36;i++){
+    if(i>0)neu*=1+a.growth/100*s.growth*(i<12?1:i<24?.7:.45);
+    cust=cust-cust*churn+neu;
+    const revenue=cust*rev_pc,gross=cust*gp_pc,opex=a.opex*Math.pow(1.25,Math.floor(i/12))+neu*cac,net=gross-opex;
+    cash+=net;rows.push({m:i+1,revenue,net,cash,cust});
+  }
+  const nets=rows.map(r=>r.net);let be=null;
+  for(let i=0;i<36;i++)if(nets.slice(i).every(n=>n>=0)){be=i+1;break}
+  const out=rows.find(r=>r.cash<0),life=Math.min(60,churn>0?1/churn:60),ltv=gp_pc*life;
+  return{rows,be,cashOut:out?out.m:null,runway:out?out.m-1:36,ltv,cac,ltvcac:cac?ltv/cac:null,payback:gp_pc>0?cac/gp_pc:null,
+    arr:rows[35].revenue*12,y3:rows.slice(24).reduce((t,r)=>t+r.revenue,0),alive:be!==null&&(!out||be<out.m),gp_pc};
+}
+function chart(rows){
+  const W=760,H=260,P=58,max=Math.max(...rows.map(r=>Math.max(r.revenue,r.cash)),1),min=Math.min(0,...rows.map(r=>r.cash));
+  const x=i=>P+i*(W-P-8)/35,y=v=>8+(H-P-8)*(1-(v-min)/(max-min));
+  const line=(k,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${rows.map((r,i)=>x(i).toFixed(1)+","+y(r[k]).toFixed(1)).join(" ")}"/>`;
+  let g="";for(let t=0;t<=4;t++){const v=min+(max-min)*t/4;g+=`<line x1="${P}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="#272c38"/><text x="${P-6}" y="${y(v)+4}" fill="#98a1b0" font-size="10" text-anchor="end">${short(v)}</text>`}
+  for(const m of[12,24,36])g+=`<text x="${x(m-1)}" y="${H-12}" fill="#98a1b0" font-size="10" text-anchor="${m===36?"end":"middle"}">M${m}</text>`;
+  if(min<0)g+=`<line x1="${P}" x2="${W-8}" y1="${y(0)}" y2="${y(0)}" stroke="#ef7d7d" stroke-dasharray="4 4"/>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenue and cash over 36 months">${g}${line("cash","#8fb4ff")}${line("revenue","#7dd3a8")}</svg>`;
+}
+function runModel(){
+  const a={bm:getBM()};FIELDS.forEach(([k])=>a[k]=+$("#i-"+k).value);
+  const r=model(a,getScn());
+  const k=(v,l,c="")=>`<div class="kpi"><div class="v ${c}">${v}</div><div class="l">${l}</div></div>`;
+  $("#model-kpis").innerHTML=k(short(r.arr),"ARR at month 36")+k(short(r.y3),"Revenue, year 3")
+   +k(r.be?"M"+r.be:"> 36 mo","Break-even",r.be?"good":"warn")+k(r.cashOut?r.runway+" mo":"36+ mo","Runway",r.cashOut&&r.runway<18?"bad":"good")
+   +k(r.ltvcac?r.ltvcac.toFixed(1)+"x":"-","LTV : CAC",r.ltvcac>=3?"good":"warn")+k(r.alive?"Yes":"No","Default alive",r.alive?"good":"bad");
+  $("#model-chart").innerHTML=chart(r.rows);
+  const f=[];if(r.gp_pc<=0)f.push("Each customer loses money every month: negative contribution margin.");
+  if(r.ltvcac!==null&&r.ltvcac<3)f.push("LTV:CAC below 3x: investors will question the growth engine.");
+  if(r.payback&&r.payback>18)f.push("CAC payback above 18 months ("+r.payback.toFixed(0)+").");
+  if(r.cashOut&&r.runway<18)f.push("Cash runs out in month "+r.cashOut+": raise more, or cut burn.");
+  $("#model-flags").innerHTML=f.map(x=>"<li>"+x+"</li>").join("");
+}
+
+/* ---------------- priced round (port of terms.py priced_round) ---------------- */
+function pricedRound(pre,raise,pool,C,U,safe){
+  const k=(pre+raise)/pre;if(pool*k>=1)return null;
+  let S=0,price=pre/(C+U);
+  for(let it=0;it<300;it++){
+    const E=C+U+S;let T=Math.max(0,(pool*E*k-U)/(1-pool*k));
+    price=pre/(E+T);
+    const prices=[];if(safe.cap>0)prices.push(safe.cap/(C+U+S));if(safe.disc>0)prices.push(price*(1-safe.disc));if(!prices.length)prices.push(price);
+    const nS=safe.inv>0?safe.inv/Math.min(...prices):0;
+    if(Math.abs(nS-S)<1e-7){S=nS;break}S=nS;
+  }
+  const E=C+U+S,T=Math.max(0,(pool*E*k-U)/(1-pool*k));price=pre/(E+T);
+  const N=raise/price,post=E+T+N;
+  return{price,T,S,N,post,rows:[["Founders + granted options",C],["Existing unissued pool",U],["Pool top-up (pre-money)",T],["SAFE",S],["New investors",N]],
+    effPre:pre-(T+S)*price,safePrice:S?safe.inv/S:0};
+}
+function runRound(){
+  const r=pricedRound(num("#r-pre"),num("#r-raise"),num("#r-pool")/100,num("#r-shares"),num("#r-unissued"),
+    {inv:num("#r-safe-inv"),cap:num("#r-safe-cap"),disc:num("#r-safe-disc")/100});
+  if(!r){$("#round-table").innerHTML="<tr><td>Pool target too large for this round.</td></tr>";return}
+  const k=(v,l,c="")=>`<div class="kpi"><div class="v ${c}">${v}</div><div class="l">${l}</div></div>`;
+  $("#round-kpis").innerHTML=k("$"+r.price.toFixed(4),"Price per share")+k(short(r.effPre),"Effective pre-money","warn")
+    +k(pct(num("#r-shares")/r.post),"Founders after")+k(r.S?"$"+r.safePrice.toFixed(4):"-","SAFE conversion price");
+  $("#round-table").innerHTML="<tr><th>Holder</th><th>Shares</th><th>Post %</th><th></th></tr>"+r.rows.filter(x=>x[1]>0).map(([n,s])=>
+    `<tr><td>${n}</td><td>${Math.floor(s).toLocaleString()}</td><td>${pct(s/r.post,2)}</td><td style="width:30%"><div class="bar"><span style="width:${(s/r.post*100).toFixed(1)}%"></span></div></td></tr>`).join("")
+    +`<tr><td><b>Total</b></td><td>${Math.floor(r.post).toLocaleString()}</td><td>100%</td><td></td></tr>`;
+}
+["#r-pre","#r-raise","#r-pool","#r-shares","#r-unissued","#r-safe-inv","#r-safe-cap","#r-safe-disc"].forEach(id=>$(id).addEventListener("input",runRound));
+
+/* ---------------- waterfall (single preferred class) ---------------- */
+const getPart=seg("#w-part",()=>runWaterfall());
+function waterfall(ev,common,prefSh,inv,mult,part){
+  const pref=Math.min(ev,inv*mult),rest=ev-pref,tot=common+prefSh;
+  if(part==="none"){const asConv=ev*prefSh/tot;if(asConv>pref)return{p:asConv,c:ev-asConv,conv:true};return{p:pref,c:rest,conv:false}}
+  let p=pref+rest*prefSh/tot;
+  if(part==="cap"){const capAmt=inv*3;if(p>capAmt){const asConv=ev*prefSh/tot;p=Math.max(capAmt,asConv);return{p,c:ev-p,conv:asConv>capAmt}}}
+  return{p,c:ev-p,conv:false};
+}
+function runWaterfall(){
+  const c=num("#w-common"),ps=num("#w-pref"),inv=num("#w-inv"),m=Math.max(1,num("#w-mult")),part=getPart();
+  const exits=[1e6,2.5e6,5e6,1e7,2.5e7,5e7,1e8];
+  $("#w-table").innerHTML="<tr><th>Exit</th><th>Preferred</th><th>Common</th><th>Common %</th></tr>"+exits.map(ev=>{const r=waterfall(ev,c,ps,inv,m,part);
+    return `<tr><td>${short(ev)}</td><td>${short(r.p)}${r.conv?' <span class="good">conv.</span>':""}</td><td>${short(r.c)}</td><td>${pct(r.c/ev)}</td></tr>`}).join("");
+}
+["#w-common","#w-pref","#w-inv","#w-mult"].forEach(id=>$(id).addEventListener("input",runWaterfall));
+
+/* ---------------- market ---------------- */
+function runMarket(){
+  const bu=num("#m-units")*num("#m-price"),tam=num("#m-base"),td=tam*num("#m-f1")/100*num("#m-f2")/100,som=bu*num("#m-som")/100;
+  const ratio=Math.max(bu,td)/Math.max(1,Math.min(bu,td));
+  const k=(v,l,c="")=>`<div class="kpi"><div class="v ${c}">${v}</div><div class="l">${l}</div></div>`;
+  $("#m-kpis").innerHTML=k(short(tam),"TAM")+k(short(bu),"SAM (bottom-up)")+k(short(som),"SOM, 5 years");
+  $("#m-tri").innerHTML=`<table><tr><th>Method</th><th>SAM</th></tr><tr><td>Bottom-up</td><td>${short(bu)}</td></tr><tr><td>Top-down</td><td>${short(td)}</td></tr><tr><td>Ratio</td><td class="${ratio>2?"bad":"good"}">${ratio.toFixed(2)}x</td></tr></table>`;
+  const f=[];if(ratio>2)f.push("The two methods differ by "+ratio.toFixed(1)+"x: one assumption is wrong.");
+  if(num("#m-som")>10)f.push("A "+num("#m-som")+"% share in 5 years is aggressive for a seed company.");
+  if(bu>tam)f.push("SAM is larger than TAM: check the units.");
+  $("#m-flags").innerHTML=f.map(x=>"<li>"+x+"</li>").join("");
+}
+["#m-units","#m-price","#m-base","#m-f1","#m-f2","#m-som"].forEach(id=>$(id).addEventListener("input",runMarket));
+
+/* ---------------- skills grid ---------------- */
+const SK=[["seed-scout","Competitors' weak points from their own 1-2 star App Store reviews, with confidence intervals and trends."],
+["seed-market","TAM, SAM, SOM top-down and bottom-up, with ranges, sources and a triangulation check."],
+["seed-model","36-month model, SaaS or marketplace, bear/base/bull scenarios and a sensitivity tornado."],
+["seed-plan","The nine-section business plan, cross-checked against the model and the market."],
+["seed-deck","A 12-slide self-contained HTML deck that prints to PDF, linted for words and numbers."],
+["seed-investors","Investors ranked 0-100 by fit, every point explained and sourced. SEC Form D search."],
+["seed-outreach","Drafts, approvals, follow-ups, reply triage and calendar invites. Nothing sends without your yes."],
+["seed-coach","The hard questions, tailored to your own numbers, with a rubric for your answers."],
+["seed-terms","SAFEs, priced rounds with the pool shuffle, exit waterfalls and a 20-rule term sheet scanner."],
+["seed-dataroom","Data room folders and completeness score, for the US or India."],
+["seed-updates","The monthly investor update with burn, runway and an honesty check."],
+["seed-yc","Reviews a YC application answer by answer and scores readiness."]];
+$("#skills").innerHTML=SK.map(([n,d])=>`<div class="skill"><b>/${n}</b><p>${d}</p></div>`).join("");
+
+runModel();runRound();runWaterfall();runMarket();
+</script>
+</body>
+</html>
