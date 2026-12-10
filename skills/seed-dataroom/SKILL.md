@@ -14,7 +14,7 @@ argument-hint: "[init | check | index]"
 
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/dataroom.py" init --region in --stage seed
-python3 "${CLAUDE_SKILL_DIR}/dataroom.py" check --region in
+python3 "${CLAUDE_SKILL_DIR}/dataroom.py" check --region in [--min-score 80]
 python3 "${CLAUDE_SKILL_DIR}/dataroom.py" index
 ```
 

@@ -15,6 +15,7 @@ argument-hint: "[build | lint]"
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/deck.py" build --theme ink      # seed/deck.html (ink | paper | forest)
 python3 "${CLAUDE_SKILL_DIR}/deck.py" lint
+python3 "${CLAUDE_SKILL_DIR}/deck.py" themes
 ```
 
 ## Steps

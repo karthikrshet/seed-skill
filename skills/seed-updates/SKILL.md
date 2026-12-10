@@ -15,6 +15,7 @@ argument-hint: "[write | check]"
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/update.py" check --metrics seed/metrics.json
 python3 "${CLAUDE_SKILL_DIR}/update.py" write --metrics seed/metrics.json --month 2026-11 --write
+python3 "${CLAUDE_SKILL_DIR}/update.py" write --metrics seed/metrics.json --plain   # plain-text email body
 ```
 
 ## Steps

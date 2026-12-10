@@ -14,7 +14,7 @@ argument-hint: "[template | review FILE]"
 
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/yc.py" template > seed/yc.md
-python3 "${CLAUDE_SKILL_DIR}/yc.py" review seed/yc.md
+python3 "${CLAUDE_SKILL_DIR}/yc.py" review seed/yc.md [--min-score 85]
 ```
 
 ## Steps
