@@ -262,13 +262,6 @@ Have a startup lawyer read anything before you sign it.
 **Example data is fictional.** The companies, investors and reviews in the examples and tests are
 made up.
 
-## Acknowledgements
-
-Inspired by [Jakeschincariol/seed-skill](https://github.com/Jakeschincariol/seed-skill) (MIT).
-This is an independent implementation with a different design: new scenario and sensitivity
-modelling, confidence intervals, exit waterfalls, pre-money SAFEs, India support, the YC reviewer
-and a browser demo.
-
 ## License
 
 [MIT](LICENSE) © 2026 Karthik Rajesh Shet
