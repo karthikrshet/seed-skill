@@ -1,0 +1,292 @@
+[
+  {
+    "id": "q01",
+    "category": "team",
+    "q": "Why are you the right team to build this?",
+    "difficulty": 3,
+    "tip": "Name the unfair advantage: domain years, a prior exit, distribution you already own."
+  },
+  {
+    "id": "q02",
+    "category": "team",
+    "q": "How did the founders meet, and how do you split decisions?",
+    "difficulty": 2
+  },
+  {
+    "id": "q03",
+    "category": "team",
+    "q": "Who is full-time today, and who is not?",
+    "difficulty": 2,
+    "tip": "Be precise; investors check."
+  },
+  {
+    "id": "q04",
+    "category": "team",
+    "q": "What is the first key hire after this round, and why?",
+    "difficulty": 2
+  },
+  {
+    "id": "q05",
+    "category": "team",
+    "q": "What happens if one co-founder leaves?",
+    "difficulty": 2,
+    "tip": "Mention vesting and the cliff."
+  },
+  {
+    "id": "q06",
+    "category": "problem",
+    "q": "How do people solve this problem today?",
+    "difficulty": 2,
+    "tip": "Name the workaround and what it costs them."
+  },
+  {
+    "id": "q07",
+    "category": "problem",
+    "q": "How do you know this is a painful problem, not a nice-to-have?",
+    "difficulty": 3,
+    "tip": "Cite behaviour: what they pay or how often they complain."
+  },
+  {
+    "id": "q08",
+    "category": "problem",
+    "q": "Who feels the pain most, specifically?",
+    "difficulty": 2
+  },
+  {
+    "id": "q09",
+    "category": "problem",
+    "q": "Why hasn't this been solved already?",
+    "difficulty": 3,
+    "tip": "What changed recently that makes it solvable now."
+  },
+  {
+    "id": "q10",
+    "category": "product",
+    "q": "Show me the product. What is the single core action?",
+    "difficulty": 2
+  },
+  {
+    "id": "q11",
+    "category": "product",
+    "q": "What did you learn from your first 10 users that changed the product?",
+    "difficulty": 2
+  },
+  {
+    "id": "q12",
+    "category": "product",
+    "q": "What are you not building, on purpose?",
+    "difficulty": 2
+  },
+  {
+    "id": "q13",
+    "category": "product",
+    "q": "What is technically hard here?",
+    "difficulty": 2
+  },
+  {
+    "id": "q14",
+    "category": "traction",
+    "q": "What is your most important metric, and what is it today?",
+    "difficulty": 3,
+    "tip": "One metric, one number, one growth rate."
+  },
+  {
+    "id": "q15",
+    "category": "traction",
+    "q": "What is your week-over-week or month-over-month growth?",
+    "difficulty": 3
+  },
+  {
+    "id": "q16",
+    "category": "traction",
+    "q": "What does retention look like for your first cohorts?",
+    "difficulty": 3,
+    "tip": "Show the cohort curve flattening, if it does."
+  },
+  {
+    "id": "q17",
+    "category": "traction",
+    "q": "How many of your users pay, and how much?",
+    "difficulty": 2
+  },
+  {
+    "id": "q18",
+    "category": "traction",
+    "q": "Which acquisition channel works best, and what does it cost?",
+    "difficulty": 3
+  },
+  {
+    "id": "q19",
+    "category": "market",
+    "q": "How big can this get, and how did you size it?",
+    "difficulty": 3,
+    "tip": "Bottom-up beats top-down."
+  },
+  {
+    "id": "q20",
+    "category": "market",
+    "q": "Why now?",
+    "difficulty": 3
+  },
+  {
+    "id": "q21",
+    "category": "market",
+    "q": "Who is the customer you will never serve?",
+    "difficulty": 1
+  },
+  {
+    "id": "q22",
+    "category": "market",
+    "q": "What does the market look like in 5 years?",
+    "difficulty": 2
+  },
+  {
+    "id": "q23",
+    "category": "competition",
+    "q": "Who are your competitors, and why will you win?",
+    "difficulty": 3,
+    "tip": "Never say 'no competitors'."
+  },
+  {
+    "id": "q24",
+    "category": "competition",
+    "q": "What stops a large incumbent from copying you in six months?",
+    "difficulty": 3
+  },
+  {
+    "id": "q25",
+    "category": "competition",
+    "q": "What do you know that competitors don't?",
+    "difficulty": 3
+  },
+  {
+    "id": "q26",
+    "category": "competition",
+    "q": "Which competitor do you fear most?",
+    "difficulty": 2
+  },
+  {
+    "id": "q27",
+    "category": "business",
+    "q": "How do you make money?",
+    "difficulty": 2
+  },
+  {
+    "id": "q28",
+    "category": "business",
+    "q": "What are your unit economics today and at scale?",
+    "difficulty": 3
+  },
+  {
+    "id": "q29",
+    "category": "business",
+    "q": "What is your CAC and payback period?",
+    "difficulty": 3
+  },
+  {
+    "id": "q30",
+    "category": "business",
+    "q": "What does gross margin look like, and what drives it?",
+    "difficulty": 2
+  },
+  {
+    "id": "q31",
+    "category": "business",
+    "q": "How will pricing change as you grow?",
+    "difficulty": 2
+  },
+  {
+    "id": "q32",
+    "category": "financials",
+    "q": "How much are you raising, and what milestones does it buy?",
+    "difficulty": 3,
+    "tip": "Tie the money to a milestone that unlocks the next round."
+  },
+  {
+    "id": "q33",
+    "category": "financials",
+    "q": "What is your monthly burn and runway?",
+    "difficulty": 3
+  },
+  {
+    "id": "q34",
+    "category": "financials",
+    "q": "What are the biggest assumptions in your model?",
+    "difficulty": 3
+  },
+  {
+    "id": "q35",
+    "category": "financials",
+    "q": "What is your use of funds?",
+    "difficulty": 2
+  },
+  {
+    "id": "q36",
+    "category": "risk",
+    "q": "What is the biggest risk to this business?",
+    "difficulty": 3,
+    "tip": "Name it and the plan to retire it."
+  },
+  {
+    "id": "q37",
+    "category": "risk",
+    "q": "What would make you shut the company down?",
+    "difficulty": 2
+  },
+  {
+    "id": "q38",
+    "category": "risk",
+    "q": "What regulation could hurt you?",
+    "difficulty": 2,
+    "tip": "In India: name the specific rule (e.g. FSSAI, RBI, DPDP Act) if relevant."
+  },
+  {
+    "id": "q39",
+    "category": "risk",
+    "q": "What have you gotten wrong so far?",
+    "difficulty": 2
+  },
+  {
+    "id": "q40",
+    "category": "round",
+    "q": "Who else is in the round?",
+    "difficulty": 2
+  },
+  {
+    "id": "q41",
+    "category": "round",
+    "q": "What terms are you raising on?",
+    "difficulty": 2,
+    "tip": "Know your cap/valuation and instrument."
+  },
+  {
+    "id": "q42",
+    "category": "round",
+    "q": "Do you have a lead?",
+    "difficulty": 2
+  },
+  {
+    "id": "q43",
+    "category": "round",
+    "q": "When do you need to close?",
+    "difficulty": 1
+  },
+  {
+    "id": "q44",
+    "category": "vision",
+    "q": "If everything works, what does this company look like in 10 years?",
+    "difficulty": 2
+  },
+  {
+    "id": "q45",
+    "category": "vision",
+    "q": "Why are you personally obsessed with this?",
+    "difficulty": 2
+  },
+  {
+    "id": "q46",
+    "category": "vision",
+    "q": "What would you do with 10x the money?",
+    "difficulty": 1
+  }
+]
