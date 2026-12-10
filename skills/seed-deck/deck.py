@@ -180,18 +180,21 @@ li{margin:.35em 0}li::marker{color:%(accent)s}
 .chart{width:min(80vw,900px);height:auto;margin-top:2vh}
 .foot{color:%(muted)s;font-size:14px;margin-top:3vh}
 .num{position:absolute;right:3vw;bottom:3vh;color:%(muted)s;font-size:13px}
-@media print{@page{size:1600px 900px;margin:0}.slide{display:flex!important;width:1600px;height:900px;page-break-after:always}}
+.progress{position:fixed;left:0;top:0;height:3px;background:%(accent)s;transition:width .2s}
+@media print{.progress{display:none}@page{size:1600px 900px;margin:0}.slide{display:flex!important;width:1600px;height:900px;page-break-after:always}}
 """ % t
     js = """
 const S=[...document.querySelectorAll('.slide')];let i=Math.max(0,(parseInt(location.hash.slice(2))||1)-1);
-function go(n){i=Math.min(S.length-1,Math.max(0,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));history.replaceState(null,'','#s'+(i+1))}
+const P=document.querySelector('.progress');
+function go(n){i=Math.min(S.length-1,Math.max(0,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));
+P.style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#s'+(i+1))}
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);
 if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);if(e.key==='f')document.documentElement.requestFullscreen?.()});
 addEventListener('click',e=>go(e.clientX>innerWidth/3?i+1:i-1));go(i);
 """
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s pitch deck</title><style>%s</style></head><body>%s<script>%s</script></body></html>\n' % (
-                e(c.get("company", "")), css, "".join(parts), js))
+                e(c.get("company", "")), css, '<div class="progress"></div>' + "".join(parts), js))
 
 
 def main(argv=None):
