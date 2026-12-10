@@ -1,0 +1,4 @@
+{"classes": [
+  {"name": "Common", "shares": 8000000},
+  {"name": "Seed", "shares": 2000000, "invested": 2000000, "multiple": 1, "participating": false, "seniority": 0}
+]}
