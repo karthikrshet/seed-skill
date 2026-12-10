@@ -226,9 +226,23 @@ def check_funds(a):
     return total, used, pct
 
 
+def group_indian(n):
+    s = str(n)
+    if len(s) <= 3:
+        return s
+    head, tail, parts = s[:-3], s[-3:], []
+    while len(head) > 2:
+        parts.insert(0, head[-2:])
+        head = head[:-2]
+    return ",".join(([head] if head else []) + parts + [tail])
+
+
 def fmt(x, cur):
-    sym = "₹" if cur == "INR" else "$"
-    return ("-" if x < 0 else "") + sym + format(int(round(abs(x))), ",")
+    v = int(round(abs(x)))
+    sign = "-" if x < 0 else ""
+    if cur == "INR":
+        return sign + "₹" + group_indian(v)  # 1,23,45,678: lakh and crore grouping
+    return sign + "$" + format(v, ",")
 
 
 def load(path):
