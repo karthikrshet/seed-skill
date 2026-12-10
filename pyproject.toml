@@ -1,6 +1,6 @@
 [project]
 name = "seed-skill"
-version = "1.0.0"
+version = "1.1.0"
 description = "Claude skills for raising a seed round. Standard library only."
 readme = "README.md"
 license = { text = "MIT" }
