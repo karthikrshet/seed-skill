@@ -125,3 +125,27 @@ class Scanner(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class JsonOutput(unittest.TestCase):
+    def run_json(self, args):
+        import json
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(t.main(args), 0)
+        return json.loads(buf.getvalue())
+
+    def test_safe_json(self):
+        out = self.run_json(["safe", "--investment", "500k", "--cap", "10m", "--json"])
+        self.assertAlmostEqual(out["ownership"], 0.05)
+
+    def test_waterfall_json(self):
+        out = self.run_json(["waterfall", "--cap-table", fixture("cap-table.json"), "--exit", "5m", "--json"])
+        rows = {r["class"]: r for r in out["5000000.0"]}
+        self.assertAlmostEqual(rows["Seed"]["payout"], 2_000_000)
+
+    def test_round_hides_empty_rows(self):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            t.main(["round", "--pre", "8m", "--raise", "2m", "--pool", "10", "--shares", "9m"])
+        self.assertNotIn("Unissued pool (existing)", buf.getvalue())

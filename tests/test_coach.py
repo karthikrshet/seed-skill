@@ -44,3 +44,10 @@ class Coach(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Filters(unittest.TestCase):
+    def test_difficulty_filter(self):
+        qs = c.drill(50, seed=1, seed_dir="/nonexistent", difficulty=3)
+        self.assertTrue(qs)
+        self.assertTrue(all(q["difficulty"] == 3 for q in qs))

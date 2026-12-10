@@ -121,6 +121,24 @@ class Pipeline(unittest.TestCase):
         self.assertTrue(all(len(l.encode()) <= 75 for l in ics.split("\r\n")))
 
 
+class Reporting(Pipeline):
+    def test_status_json(self):
+        self.flow_to_contacted()
+        _, out = self.run_cli("status", "--json")
+        data = json.loads(out)
+        self.assertEqual(data["total"], 3)
+        self.assertEqual(data["contacted"], 1)
+        self.assertEqual(data["reply_rate"], 0.0)
+
+    def test_export_csv(self):
+        self.flow_to_contacted()
+        self.run_cli("export", "p.csv")
+        with open("p.csv", newline="") as fh:
+            rows = fh.read().splitlines()
+        self.assertTrue(rows[0].startswith("id,name,firm"))
+        self.assertEqual(len(rows), 4)
+
+
 class Helpers(unittest.TestCase):
     def test_business_days(self):
         self.assertEqual(o.add_business_days(dt.date(2026, 12, 11), 1), dt.date(2026, 12, 14))  # Fri -> Mon
