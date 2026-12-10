@@ -35,6 +35,7 @@ stopped.
 - [Safety: nothing sends without your yes](#safety-nothing-sends-without-your-yes)
 - [Worked example](#worked-example)
 - [Development](#development)
+- [FAQ](#faq)
 - [Fine print](#fine-print)
 
 ## Install
@@ -215,6 +216,23 @@ examples/tiffinly/         a full worked example
 
 Each skill folder is self-contained, so you can copy just one. See
 [CONTRIBUTING.md](CONTRIBUTING.md) to add a rule, a question or a skill.
+
+## FAQ
+
+**Does it send emails on its own?** No. The outreach tool only drafts and keeps records; Claude
+sends an approved batch through your Gmail connector, and each send can also ask you to confirm.
+
+**Do I need Claude Code?** No. It works in Claude on the web, desktop and mobile. Claude Code adds
+the plugin install and runs the scripts locally.
+
+**Where does my data go?** Into a `seed/` folder in your own project. The tools only call Apple's
+public App Store endpoints and SEC EDGAR, and only when you ask.
+
+**Is the term sheet reader a lawyer?** No. It does exact arithmetic and flags known traps. A
+startup lawyer reads every document before you sign.
+
+**Can I use it in rupees?** Yes: `--region in` or `"currency": "INR"`, with lakh and crore input
+and output, and India-specific checks. See [India support](#india-support).
 
 ## Roadmap
 
