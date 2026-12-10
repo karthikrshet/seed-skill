@@ -1,0 +1,19 @@
+Readiness: 91/100
+
+one_liner     50  (6 words)
+               - Over the 50-character limit (51). Cut words, not meaning.
+what         100  (53 words)
+why_you      100  (37 words)
+users_need   100  (35 words)
+competitors   80  (27 words)
+               - Buzzwords: revolutionary. Say what it does in plain words.
+               - Hedging: we believe. State facts and plans directly.
+money        100  (20 words)
+progress     100  (16 words)
+founders     100  (17 words)
+commitment   100  (6 words)
+surprising   100  (20 words)
+
+Fix first:
+  one_liner: Over the 50-character limit (51). Cut words, not meaning.
+  competitors: Buzzwords: revolutionary. Say what it does in plain words.

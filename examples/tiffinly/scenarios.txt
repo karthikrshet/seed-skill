@@ -1,0 +1,8 @@
+                               bear             base             bull
+revenue y3                 $567,646       $1,806,953       $3,924,973
+exit ARR                   $681,703       $2,405,706       $5,590,361
+lowest cash                $122,703         $124,195         $124,942
+break-even month                  -               30               21
+runway months                    36               36               36
+default alive                    NO              yes              yes
+Projections from your own assumptions: a plan, not a forecast. Not investment advice.

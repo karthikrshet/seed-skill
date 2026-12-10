@@ -1,0 +1,8 @@
+Each driver moved -20% / +20%, ranked by effect on month-36 ARR
+driver                            runway            cash at month 36                    exit ARR
+new_customers_month_1        36 -> 36         $584,873 -> $728,366       $1,924,565 -> $2,886,848  
+take_rate_pct                36 -> 36         $122,751 -> $1,190,489     $1,924,565 -> $2,886,848  
+churn_monthly_pct            36 -> 36         $804,265 -> $527,160       $2,649,212 -> $2,197,924  
+cac                          36 -> 36         $951,908 -> $361,331       $2,405,706 -> $2,405,706  
+monthly_opex                 36 -> 36         $695,932 -> $617,308       $2,405,706 -> $2,405,706  
+Projections from your own assumptions: a plan, not a forecast. Not investment advice.

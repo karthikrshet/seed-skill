@@ -1,0 +1,7 @@
+Exit at $5,000,000
+  Common                       $3,000,000    60.0%
+  Seed                         $2,000,000    40.0%
+Exit at $50,000,000
+  Common                      $40,000,000    80.0%
+  Seed                        $10,000,000    20.0% (converts)
+Arithmetic and keyword reading only. Not legal, tax or investment advice.

@@ -1,0 +1,10 @@
+Scenario: base
+  revenue          y1 $142,320   y2 $720,072   y3 $1,806,953
+  exit ARR (m36)   $2,405,706   customers 19,336
+  peak burn        $25,805 in month 1
+  break-even       month 30
+  runway           never runs out (low point $124,195)
+  default alive    yes
+  unit economics   LTV $119, CAC $38, LTV:CAC 3.13x, payback 5.3 months
+Projections from your own assumptions: a plan, not a forecast. Not investment advice.
+wrote seed/model.json and model.csv

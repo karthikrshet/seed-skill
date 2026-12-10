@@ -1,0 +1,37 @@
+[HIGH] liq_pref_multiple
+  why: Liquidation preference above 1x: investors take a multiple of their money back before common sees anything.
+  ask: Can we move to a 1x non-participating preference, which is market standard at seed?
+  text: Liquidation Preference: 2x the Original Purchase Price, plus declared dividends, and thereafter participating with the Common Stock on an as-converted basis.
+[HIGH] participating
+  why: Participating preferred: investors get their money back AND share in the rest ('double dip').
+  ask: Can this be non-participating, or at least capped at 2-3x?
+  text: Liquidation Preference: 2x the Original Purchase Price, plus declared dividends, and thereafter participating with the Common Stock on an as-converted basis.
+[HIGH] full_ratchet
+  why: Full-ratchet anti-dilution reprices all investor shares to any lower future price.
+  ask: Can we use broad-based weighted average anti-dilution instead?
+  text: Anti-dilution: full ratchet.
+[HIGH] redemption
+  why: Redemption rights let investors force the company to buy back shares, a cash call that can sink a startup.
+  ask: Can redemption rights be removed? They are uncommon at seed.
+  text: Redemption: at the option of the Investors at any time after five years, the Company shall redeem the Series Seed.
+[HIGH] cumulative_div
+  why: Cumulative dividends accrue every year and add to the preference.
+  ask: Can dividends be non-cumulative and only when declared by the board?
+  text: Dividends: 8% cumulative dividends shall accrue annually.
+[HIGH] board_control
+  why: Investors may control the board at seed stage.
+  ask: Can the board be founder-controlled (e.g. 2 founders, 1 investor) until the Series A?
+  text: Board: The Board shall consist of three directors, two of whom shall be designated by the Series Seed investors as directors.
+[HIGH] vesting_reset
+  why: Founder vesting reset: shares you already earned would vest again.
+  ask: Can we get credit for time served and double-trigger acceleration?
+  text: Founder Vesting: all founder shares shall re-vest over four years from the Closing.
+[MEDIUM] no_shop
+  why: A no-shop longer than 30 days locks you out of other offers for a long time.
+  ask: Can the exclusivity period be 30 days or less?
+  text: No-Shop: the Company agrees to a no-shop period of 60 days.
+[MEDIUM] exploding
+  why: An exploding deadline pressures you to sign before you can compare offers.
+  ask: Can we extend the deadline by a week to review with counsel?
+  text: This offer will expire in 48 hours.
+Arithmetic and keyword reading only. Not legal, tax or investment advice.

@@ -1,0 +1,14 @@
+Priced round: $8,000,000 pre-money, $2,000,000 raised, $10,000,000 post
+  price per share     0.708333
+  pool top-up         1,411,764 shares (paid for by existing holders)
+  effective pre-money $6,375,000 (headline pre minus the pool top-up and SAFE conversions)
+
+  holder                                   shares    post %
+  Common + granted options              9,000,000    63.75%
+  Pool top-up (pre-money)               1,411,764    10.00%
+  Angel (SAFE)                            882,352     6.25%
+  New investors                         2,823,529    20.00%
+  total                                14,117,645
+
+  common + granted options: 100.00% before -> 63.75% after
+Arithmetic and keyword reading only. Not legal, tax or investment advice.
