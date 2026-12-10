@@ -39,7 +39,7 @@ UA = "seed-skill-contacts/1.0 (+https://github.com/karthikrshet/seed-skill)"
 PATHS = ["", "contact", "contact-us", "about", "team", "apply", "pitch", "submit", "founders"]
 FORM_HOSTS = ("typeform.com", "tally.so", "airtable.com", "forms.gle", "docs.google.com/forms",
               "jotform.com", "hsforms.com", "fillout.com", "notion.site")
-FORM_WORDS = re.compile(r"\b(apply|pitch|submit|application|send us your deck|founders? form)\b", re.I)
+FORM_WORDS = re.compile(r"\b(apply|pitch|submit|application|send us your deck|founders? form|website form|seek funding|get funding)\b", re.I)
 EMAIL_RX = re.compile(r"(?<![\w.+-])([a-z0-9][a-z0-9._%+-]{0,63})@([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,24})(?![\w-])", re.I)
 OBFUSCATED = re.compile(r"([a-z0-9._%+-]+)\s*[\[\(\{]\s*at\s*[\]\)\}]\s*([a-z0-9-]+(?:\s*[\[\(\{]\s*dot\s*[\]\)\}]\s*[a-z0-9-]+)+)", re.I)
 JUNK_LOCAL = re.compile(r"^(noreply|no-reply|donotreply|example|test|user|name|email|you|your|sentry|wix|privacy|abuse|postmaster)$", re.I)
@@ -100,8 +100,8 @@ def extract(page, base_url):
         url = urllib.parse.urljoin(base_url, href)
         low = url.lower()
         parsed = urllib.parse.urlparse(url)
-        same_site = parsed.netloc == host
-        path_words = parsed.path.replace("-", " ").replace("/", " ")
+        same_site = registrable(parsed.netloc) == registrable(host)  # go.fund.com counts as fund.com
+        path_words = re.sub(r"([a-z])([A-Z])", r"\1 \2", parsed.path).replace("-", " ").replace("/", " ")
         if any(h in low for h in FORM_HOSTS) or (same_site and FORM_WORDS.search(label + " " + path_words)):
             forms[url] = label or "form"
         elif same_site and re.search(r"/contact", low):
