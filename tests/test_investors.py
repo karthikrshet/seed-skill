@@ -67,3 +67,21 @@ class Investors(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Cli(unittest.TestCase):
+    def test_check_exit_code_and_csv_out(self):
+        import io
+        import tempfile
+        from contextlib import redirect_stdout
+        csv_path = os.path.join(HERE, "investors.example.csv")
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(inv.main(["check", csv_path]), 1)  # the example has a row with no source
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "ranked.csv")
+            with redirect_stdout(io.StringIO()):
+                inv.main(["rank", csv_path, "--profile", os.path.join(HERE, "profile.example.json"),
+                          "--today", "2026-12-10", "--csv-out", out])
+            with open(out, newline="", encoding="utf-8") as fh:
+                lines = fh.read().splitlines()
+            self.assertTrue(lines[1].startswith("1,A,"))

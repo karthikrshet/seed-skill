@@ -54,3 +54,12 @@ class Dataroom(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Gate(unittest.TestCase):
+    def test_min_score(self):
+        with tempfile.TemporaryDirectory() as d:
+            touch(d, "05-product", "pitch-deck.pdf")
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(dr.main(["check", "--root", d, "--min-score", "90"]), 1)
+                self.assertEqual(dr.main(["check", "--root", d, "--min-score", "1"]), 0)

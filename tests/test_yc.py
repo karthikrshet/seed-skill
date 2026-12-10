@@ -51,3 +51,19 @@ class YC(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Gate(unittest.TestCase):
+    def test_min_score_exit(self):
+        import io
+        import tempfile
+        from contextlib import redirect_stdout
+        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as fh:
+            fh.write(EX)
+            path = fh.name
+        try:
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(yc.main(["review", path, "--min-score", "99"]), 1)
+                self.assertEqual(yc.main(["review", path, "--min-score", "50"]), 0)
+        finally:
+            os.remove(path)
