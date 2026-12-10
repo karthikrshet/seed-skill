@@ -1,0 +1,23 @@
+{
+  "_comment": "Illustrative inputs for a fictional meal-subscription startup. Every number here is a placeholder: replace each one with a figure you can source.",
+  "company": "Tiffinly",
+  "currency": "USD",
+  "top_down": {
+    "base": {"what": "India online food delivery spend per year", "value": 8000000000, "low": 7000000000, "high": 9500000000,
+             "source": "REPLACE: an industry report (e.g. Redseer, a listed delivery company's annual report)"},
+    "filters": [
+      {"name": "Top 8 metro cities", "pct": 70, "low": 60, "high": 75, "source": "REPLACE: city split from the same report"},
+      {"name": "Daily home-style meals (not restaurant)", "pct": 15, "low": 10, "high": 20, "source": "REPLACE: survey or category share"}
+    ],
+    "sam_after": 2
+  },
+  "bottom_up": {
+    "segments": [
+      {"name": "Working professionals living away from home", "units": 1200000, "low_units": 900000, "high_units": 1500000,
+       "price_per_year": 700, "source": "REPLACE: census migration + employment data"},
+      {"name": "Students in paying-guest housing", "units": 500000, "low_units": 350000, "high_units": 650000,
+       "price_per_year": 450, "source": "REPLACE: education ministry enrolment data"}
+    ]
+  },
+  "som": {"share_pct": 3, "years": 5, "source": "Assumption: 3% of SAM in 5 years, in line with regional subscription players"}
+}
