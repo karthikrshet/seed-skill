@@ -1,0 +1,45 @@
+{
+ "feed": {
+  "entry": [
+   {
+    "im:name": {
+     "label": "App itself"
+    }
+   },
+   {
+    "im:rating": {
+     "label": "1"
+    },
+    "title": {
+     "label": "Fees"
+    },
+    "content": {
+     "label": "Too many fees"
+    },
+    "updated": {
+     "label": "2026-11-01T00:00:00-07:00"
+    },
+    "im:version": {
+     "label": "3.2"
+    }
+   },
+   {
+    "im:rating": {
+     "label": "5"
+    },
+    "title": {
+     "label": "Good"
+    },
+    "content": {
+     "label": "Great feedback loop"
+    },
+    "updated": {
+     "label": "2026-11-02T00:00:00-07:00"
+    },
+    "im:version": {
+     "label": "3.2"
+    }
+   }
+  ]
+ }
+}
