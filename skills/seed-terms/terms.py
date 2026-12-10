@@ -19,6 +19,8 @@ Exit codes: 0 ok, 2 bad input, 3 scan found a HIGH severity clause.
 """
 
 import argparse
+import contextlib
+import io
 import json
 import math
 import re
@@ -450,6 +452,7 @@ def main(argv=None):
     s.add_argument("--type", choices=["post", "pre"], default="post")
     s.add_argument("--shares", type=parse_amount)
     s.add_argument("--other", type=parse_safe, action="append", default=[])
+    s.add_argument("--json", action="store_true")
     common(s)
 
     r = sub.add_parser("round")
@@ -465,6 +468,7 @@ def main(argv=None):
     w = sub.add_parser("waterfall")
     w.add_argument("--cap-table", required=True)
     w.add_argument("--exit", action="append", required=True)
+    w.add_argument("--json", action="store_true")
     common(w)
 
     sc = sub.add_parser("scan")
@@ -474,13 +478,23 @@ def main(argv=None):
     try:
         a = ap.parse_args(argv)
         if a.cmd == "safe":
-            cmd_safe(a)
+            if a.json:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    out = cmd_safe(a)
+                print(json.dumps(out, indent=2))
+            else:
+                cmd_safe(a)
         elif a.cmd == "round":
             res = priced_round(a.pre, a.raise_, a.pool, a.shares, a.unissued, a.safe) if a.json else cmd_round(a)
             if a.json:
                 print(json.dumps(res, indent=2))
         elif a.cmd == "waterfall":
-            cmd_waterfall(a)
+            if a.json:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    out = cmd_waterfall(a)
+                print(json.dumps(out, indent=2))
+            else:
+                cmd_waterfall(a)
         elif a.cmd == "scan":
             return cmd_scan(a)
     except (ValueError, KeyError) as exc:
