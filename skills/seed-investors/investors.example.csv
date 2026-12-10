@@ -1,0 +1,5 @@
+name,firm,email,stages,sectors,thesis,check_min,check_max,geography,last_deal_date,recent_deals,leads,warm_intro,portfolio,source_url
+Asha Menon,Banyan Ridge Capital (fictional),asha@example.com,pre-seed;seed,consumer;foodtech;subscriptions,Daily-habit consumer brands in India,100k,750k,India,2026-09-14,2,yes,no,Brewly;Kiranaloop,https://example.com/banyan-ridge
+Rohan Iyer,Northgate Angels (fictional),rohan@example.com,seed,marketplaces;local services,Hyperlocal marketplaces with repeat use,50k,250k,India;Southeast Asia,2026-03-02,1,no,yes,Fixit Now,https://example.com/northgate
+Dana Whitfield,Lantern Seed Fund (fictional),dana@example.com,seed;series-a,saas;devtools,B2B software for developers,500k,2m,Global,2026-10-20,4,yes,no,Buildmate,https://example.com/lantern
+Meera Kapoor,Sunday Ventures (fictional),meera@example.com,pre-seed,foodtech;consumer,Food and kitchen businesses,25k,150k,Bengaluru;Mumbai,2024-01-10,0,no,no,Homechef Express,
