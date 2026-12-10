@@ -1,0 +1,31 @@
+{
+  "_comment": "Example: Tiffinly, a fictional home-cooked meal subscription in Bengaluru. Replace every number with your own.",
+  "company": "Tiffinly",
+  "currency": "USD",
+  "business_model": "marketplace",
+  "start_month": "2027-01",
+  "starting_cash": 150000,
+  "starting_customers": 0,
+  "new_customers_month_1": 120,
+  "new_customer_growth_pct": [14, 8, 4],
+  "churn_monthly_pct": 6,
+  "orders_per_customer_month": 18,
+  "price_per_order": 3.2,
+  "take_rate_pct": 18,
+  "cost_per_order": 0.18,
+  "cac": 38,
+  "cac_inflation_pct_per_year": 10,
+  "payroll_overhead_pct": 12,
+  "team": [
+    {"role": "Founders", "count": 2, "monthly_salary": 2500, "start_month": 1},
+    {"role": "Full-stack engineer", "count": 2, "monthly_salary": 3000, "start_month": 3},
+    {"role": "City ops lead", "count": 1, "monthly_salary": 1800, "start_month": 2},
+    {"role": "Growth marketer", "count": 1, "monthly_salary": 2200, "start_month": 6},
+    {"role": "Customer support", "count": 2, "monthly_salary": 900, "start_month": 4}
+  ],
+  "monthly_opex": 4500,
+  "opex_growth_pct_per_year": 20,
+  "one_off_costs": [{"month": 1, "amount": 12000, "what": "legal, incorporation, brand"}],
+  "fundraising": [{"month": 2, "amount": 1000000, "what": "seed"}],
+  "use_of_funds": {"engineering": 400000, "growth": 350000, "operations": 170000, "buffer": 80000}
+}
