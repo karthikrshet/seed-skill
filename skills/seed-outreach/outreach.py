@@ -305,7 +305,20 @@ def cmd_invite(a, pipe, conf):
     return 0
 
 
-def cmd_status(pipe):
+def funnel(pipe):
+    from collections import Counter
+    c = Counter(i["status"] for i in pipe["investors"].values())
+    contacted = sum(v for k, v in c.items() if k not in ("new", "drafted"))
+    replied = sum(c.get(s, 0) for s in ("engaged", "meeting", "passed", "unsubscribed"))
+    return {"total": len(pipe["investors"]), "by_status": dict(c), "contacted": contacted,
+            "reply_rate": round(replied / contacted, 3) if contacted else None,
+            "meeting_rate": round(c.get("meeting", 0) / contacted, 3) if contacted else None}
+
+
+def cmd_status(pipe, as_json=False):
+    if as_json:
+        print(json.dumps(funnel(pipe), indent=2))
+        return 0
     from collections import Counter
     c = Counter(i["status"] for i in pipe["investors"].values())
     total = len(pipe["investors"])
@@ -333,7 +346,7 @@ def main(argv=None):
         "reply": [("id", {}), ("file", {})],
         "invite": [("id", {}), ("when", {}), ("--tz", {"default": "Asia/Kolkata"}),
                    ("--minutes", {"type": int, "default": 30})],
-        "status": [],
+        "status": [("--json", {"action": "store_true"})],
         "classify": [("file", {})],
     }
     for name, args in specs.items():
@@ -354,7 +367,7 @@ def main(argv=None):
         "import": lambda: cmd_import(a, pipe), "draft": lambda: cmd_draft(a, pipe, conf),
         "approve": lambda: cmd_approve(a, pipe), "sent": lambda: cmd_sent(a, pipe),
         "due": lambda: cmd_due(a, pipe, conf), "reply": lambda: cmd_reply(a, pipe),
-        "invite": lambda: cmd_invite(a, pipe, conf), "status": lambda: cmd_status(pipe),
+        "invite": lambda: cmd_invite(a, pipe, conf), "status": lambda: cmd_status(pipe, a.json),
     }
     try:
         code = handlers[a.cmd]()
