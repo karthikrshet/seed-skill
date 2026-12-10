@@ -10,7 +10,8 @@ through the user's own Gmail connector, one batch at a time, after an explicit y
     python3 outreach.py due [--today 2026-12-14]            # follow-ups due (business days 3, 7, 14)
     python3 outreach.py reply ID reply.txt                  # classify a reply and update the thread
     python3 outreach.py invite ID "2026-12-17 10:00" [--tz Asia/Kolkata] [--minutes 30]
-    python3 outreach.py status                              # the funnel
+    python3 outreach.py status [--json]                     # the funnel
+    python3 outreach.py export pipeline.csv                 # the pipeline as a spreadsheet
 
 Guardrails (enforced here, not just promised)
   - Daily cap on first-touch emails (config daily_cap, default 20).
@@ -334,6 +335,21 @@ def cmd_status(pipe, as_json=False):
     return 0
 
 
+def cmd_export(a, pipe):
+    import csv
+    with open(a.file, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["id", "name", "firm", "email", "score", "status", "followups", "last_touch", "last_reply", "meeting"])
+        for i in sorted(pipe["investors"].values(), key=lambda x: -(x.get("score") or 0)):
+            replies = [t for t in i["thread"] if t["kind"] == "reply"]
+            m = i.get("meeting") or {}
+            w.writerow([i["id"], i["name"], i.get("firm"), i["email"], i.get("score"), i["status"], i["followups"],
+                        i.get("last_touch", ""), replies[-1]["label"] if replies else "",
+                        ("%s %s" % (m.get("start", ""), m.get("tz", ""))).strip()])
+    print("wrote %s (%d investors)" % (a.file, len(pipe["investors"])))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Investor outreach pipeline (drafts only, never sends)")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -348,6 +364,7 @@ def main(argv=None):
                    ("--minutes", {"type": int, "default": 30})],
         "status": [("--json", {"action": "store_true"})],
         "classify": [("file", {})],
+        "export": [("file", {})],
     }
     for name, args in specs.items():
         p = sub.add_parser(name)
@@ -368,13 +385,14 @@ def main(argv=None):
         "approve": lambda: cmd_approve(a, pipe), "sent": lambda: cmd_sent(a, pipe),
         "due": lambda: cmd_due(a, pipe, conf), "reply": lambda: cmd_reply(a, pipe),
         "invite": lambda: cmd_invite(a, pipe, conf), "status": lambda: cmd_status(pipe, a.json),
+        "export": lambda: cmd_export(a, pipe),
     }
     try:
         code = handlers[a.cmd]()
     except (ValueError, KeyError, FileNotFoundError) as exc:
         print("error: %s" % exc, file=sys.stderr)
         return 2
-    if a.cmd not in ("status",):
+    if a.cmd not in ("status", "export"):
         save(PIPE, pipe)
     return code or 0
 
