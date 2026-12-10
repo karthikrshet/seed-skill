@@ -1,0 +1,11 @@
+{
+  "company": "Tiffinly",
+  "one_liner": "Home-cooked meal subscriptions for people living away from home",
+  "sectors": ["foodtech", "consumer", "subscriptions", "marketplaces"],
+  "stage": "seed",
+  "target_check": 250000,
+  "raise": 1000000,
+  "need_lead": true,
+  "locations": ["india", "bengaluru"],
+  "competitors": ["homechef express"]
+}
