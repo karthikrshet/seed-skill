@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Seed Skill: Claude skills for raising a seed round"
+authors:
+  - family-names: "Shet"
+    given-names: "Karthik Rajesh"
+    website: "https://karthikshet.com"
+repository-code: "https://github.com/karthikrshet/seed-skill"
+url: "https://karthikrshet.github.io/seed-skill/"
+license: MIT
+version: 1.1.0
+date-released: 2026-12-10
+keywords:
+  - claude
+  - startups
+  - fundraising
+  - cap-table
