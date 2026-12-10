@@ -26,7 +26,8 @@ python3 "${CLAUDE_SKILL_DIR}/outreach.py" sent inv_1234abcd           # after Gm
 python3 "${CLAUDE_SKILL_DIR}/outreach.py" due                         # follow-ups due today
 python3 "${CLAUDE_SKILL_DIR}/outreach.py" reply inv_1234abcd reply.txt
 python3 "${CLAUDE_SKILL_DIR}/outreach.py" invite inv_1234abcd "2026-12-17 10:00" --tz Asia/Kolkata
-python3 "${CLAUDE_SKILL_DIR}/outreach.py" status
+python3 "${CLAUDE_SKILL_DIR}/outreach.py" status [--json]
+python3 "${CLAUDE_SKILL_DIR}/outreach.py" export seed/outreach/pipeline.csv     # for a spreadsheet
 ```
 
 ## Steps

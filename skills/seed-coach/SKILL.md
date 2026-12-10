@@ -16,6 +16,7 @@ argument-hint: "[drill | grade ANSWER | prep]"
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/coach.py" drill --n 10
 python3 "${CLAUDE_SKILL_DIR}/coach.py" drill --category traction
+python3 "${CLAUDE_SKILL_DIR}/coach.py" drill --difficulty 3            # only the hardest
 python3 "${CLAUDE_SKILL_DIR}/coach.py" grade "We have 412 paying subscribers, up 21% MoM..."
 python3 "${CLAUDE_SKILL_DIR}/coach.py" prep
 ```

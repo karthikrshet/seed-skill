@@ -18,7 +18,7 @@ the model and the market sizing. That is what the cross-checks are for.
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/plan.py" init            # seed/company.json
 python3 "${CLAUDE_SKILL_DIR}/plan.py" build --write   # seed/plan.md
-python3 "${CLAUDE_SKILL_DIR}/plan.py" check           # exit 1 when a cross-check fails
+python3 "${CLAUDE_SKILL_DIR}/plan.py" check [--json]  # exit 1 when a cross-check fails
 ```
 
 ## Steps
