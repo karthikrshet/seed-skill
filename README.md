@@ -216,6 +216,16 @@ examples/tiffinly/         a full worked example
 Each skill folder is self-contained, so you can copy just one. See
 [CONTRIBUTING.md](CONTRIBUTING.md) to add a rule, a question or a skill.
 
+## Roadmap
+
+- Google Play reviews in `seed-scout`, alongside the App Store.
+- A priced-round mode in `seed-terms` that reads the cap table straight from a Carta or
+  spreadsheet export.
+- Cohort retention curves in `seed-model` from real monthly cohorts.
+- More regions for `seed-dataroom` (UK, Singapore).
+
+Ideas and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Fine print
 
 **No promise of funding.** This is software that drafts, researches and does arithmetic.
