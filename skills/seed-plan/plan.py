@@ -141,6 +141,7 @@ def main(argv=None):
     ap.add_argument("cmd", choices=["init", "build", "check"])
     ap.add_argument("--dir", default="seed")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--json", action="store_true", help="check: print the results as JSON")
     a = ap.parse_args(argv)
     path = os.path.join(a.dir, "company.json")
     if a.cmd == "init":
@@ -159,6 +160,9 @@ def main(argv=None):
     model, market = load(os.path.join(a.dir, "model.json")), load(os.path.join(a.dir, "market-result.json"))
     scout, metrics = load(os.path.join(a.dir, "scout.json")), load(os.path.join(a.dir, "metrics.json"))
     checks = cross_checks(c, model, market, metrics)
+    if a.cmd == "check" and a.json:
+        print(json.dumps({"ok": all(ok for ok, _ in checks), "checks": [{"ok": ok, "message": m} for ok, m in checks]}, indent=2))
+        return 0 if all(ok for ok, _ in checks) else 1
     if a.cmd == "build":
         text = build(c, model, market, scout)
         print(text)
