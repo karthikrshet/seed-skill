@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "seed-skill",
+  "description": "Seed Skill: raise your seed round with Claude",
+  "owner": {
+    "name": "Karthik Rajesh Shet",
+    "url": "https://karthikshet.com"
+  },
+  "plugins": [
+    {
+      "name": "seed-skill",
+      "description": "12 skills for raising a seed round: scout, market, model, plan, deck, investors, outreach (nothing sends without your yes), coach, terms, dataroom, updates and yc.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/karthikrshet/seed-skill"
+    }
+  ]
+}
