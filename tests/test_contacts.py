@@ -122,3 +122,15 @@ class Cli(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Subdomains(unittest.TestCase):
+    def test_form_on_subdomain_with_camel_case_path(self):
+        page = '<a href="https://go.fundexample.vc/WebsiteForm">GET SUPPORT</a> <a href="https://fundexample.vc/contact">Contact</a>'
+        found = ct.extract(page, "https://www.fundexample.vc/")
+        self.assertEqual([f["url"] for f in found["forms"]], ["https://go.fundexample.vc/WebsiteForm"])
+        self.assertEqual([c["url"] for c in found["contact_pages"]], ["https://fundexample.vc/contact"])
+
+    def test_other_domains_are_not_the_firms_forms(self):
+        found = ct.extract('<a href="https://otherfund.vc/apply">Apply</a>', "https://fundexample.vc/")
+        self.assertEqual(found["forms"], [])
