@@ -20,8 +20,8 @@ def frontmatter(path):
 
 
 class Repo(unittest.TestCase):
-    def test_twelve_skills(self):
-        self.assertEqual(len(NAMES), 12, NAMES)
+    def test_skill_count(self):
+        self.assertEqual(len(NAMES), 13, NAMES)
 
     def test_skill_md(self):
         for n in NAMES:
