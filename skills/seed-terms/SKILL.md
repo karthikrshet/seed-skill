@@ -24,6 +24,7 @@ python3 "${CLAUDE_SKILL_DIR}/terms.py" safe --investment 500k --cap 10m --other 
 python3 "${CLAUDE_SKILL_DIR}/terms.py" round --pre 8m --raise 2m --pool 10 --shares 9m --safe Angel=500k@10m:20
 python3 "${CLAUDE_SKILL_DIR}/terms.py" waterfall --cap-table cap.json --exit 10m --exit 50m
 python3 "${CLAUDE_SKILL_DIR}/terms.py" scan term-sheet.txt          # exit 3 = a HIGH flag
+python3 "${CLAUDE_SKILL_DIR}/terms.py" safe --investment 500k --cap 10m --json   # --json on safe, round, waterfall, scan
 python3 "${CLAUDE_SKILL_DIR}/terms.py" round --pre 8cr --raise 2cr --pool 10 --shares 10l --region in
 ```
 

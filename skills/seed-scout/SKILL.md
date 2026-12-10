@@ -22,6 +22,7 @@ reviews say what a company will not put on its website.
 python3 "${CLAUDE_SKILL_DIR}/scout.py" search "meal subscription" --country in   # find app ids
 python3 "${CLAUDE_SKILL_DIR}/scout.py" analyze 1234567890 987654321 --country in --write
 python3 "${CLAUDE_SKILL_DIR}/scout.py" analyze --from-file saved-reviews.json      # offline
+python3 "${CLAUDE_SKILL_DIR}/scout.py" analyze 1234567890 --top 3                # fewer themes
 ```
 
 ## Steps

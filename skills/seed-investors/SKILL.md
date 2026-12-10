@@ -15,7 +15,7 @@ argument-hint: "[rank CSV | check CSV | edgar QUERY]"
 
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/investors.py" check investors.csv
-python3 "${CLAUDE_SKILL_DIR}/investors.py" rank investors.csv --profile seed/profile.json --write
+python3 "${CLAUDE_SKILL_DIR}/investors.py" rank investors.csv --profile seed/profile.json --write --csv-out seed/investors.csv
 SEC_USER_AGENT="Your Name you@example.com" python3 "${CLAUDE_SKILL_DIR}/investors.py" edgar "pre-seed fund" --since 2026-01-01
 ```
 
@@ -26,7 +26,7 @@ SEC_USER_AGENT="Your Name you@example.com" python3 "${CLAUDE_SKILL_DIR}/investor
 2. Research investors with web search from public pages: the firm's own site, press about their
    recent deals, accelerator demo-day pages, SEC Form D. Write one CSV row per person with the
    columns in `investors.example.csv` and the `source_url` for each.
-3. `check`, fix issues, then `rank --write` (saves `seed/investors.json` for seed-outreach).
+3. `check` (exit 1 while issues remain), fix issues, then `rank --write` (saves `seed/investors.json` for seed-outreach).
 4. Show the top 10-25 with tier, score and the reasons.
 
 ## Rules
