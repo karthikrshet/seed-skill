@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "seed-skill",
-      "description": "12 skills for raising a seed round: scout, market, model, plan, deck, investors, outreach (nothing sends without your yes), coach, terms, dataroom, updates and yc.",
+      "description": "13 skills for raising a seed round: scout, market, model, plan, deck, investors, contacts, outreach (nothing sends without your yes), coach, terms, dataroom, updates and yc.",
       "source": "./",
       "category": "productivity",
       "homepage": "https://github.com/karthikrshet/seed-skill"

@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-10
+
+### Added
+- seed-contacts, the 13th skill: finds each investor's published pitch form, email or contact
+  page from the firm's own site, with the source URL, and enriches the investor CSV. Respects
+  robots.txt and never guesses addresses from name patterns.
+
 ## [1.1.0] - 2026-12-10
 
 ### Added
