@@ -132,12 +132,31 @@ def write(m, month=None):
     return "\n".join(out).rstrip() + "\n", warnings
 
 
+def to_plain(md):
+    """Markdown tables and headings to a plain-text email body (for mail clients without markdown)."""
+    out = []
+    for line in md.splitlines():
+        if line.startswith("| ---"):
+            continue
+        if line.startswith("|"):
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if cells and cells[0] == "metric":
+                continue
+            out.append("  %-22s %s" % (cells[0] + ":", "  ".join(c for c in cells[1:] if c)))
+        elif line.startswith("## "):
+            out.append(line[3:].upper())
+        else:
+            out.append(line)
+    return "\n".join(out) + "\n"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Monthly investor update")
     ap.add_argument("cmd", choices=["write", "check"])
     ap.add_argument("--metrics", default="seed/metrics.json")
     ap.add_argument("--month")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--plain", action="store_true", help="plain-text email body instead of markdown")
     a = ap.parse_args(argv)
     try:
         with open(a.metrics) as fh:
@@ -149,6 +168,8 @@ def main(argv=None):
             print("%d issues" % len(issues))
             return 0
         text, warns = write(m, a.month)
+        if a.plain:
+            text = to_plain(text)
         print(text)
         for w in warns:
             print("! " + w, file=sys.stderr)
