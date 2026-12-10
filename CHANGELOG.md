@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-10
+
+### Added
+- `--json` for `terms.py safe` and `waterfall`, `plan.py check`, `coach.py grade`, `outreach.py status`.
+- Exit-code gates: `investors.py check`, `dataroom.py check --min-score`, `yc.py review --min-score`.
+- CSV exports: `investors.py rank --csv-out`, `outreach.py export`.
+- `coach.py drill --difficulty`, `scout.py analyze --top`, `deck.py themes`, `update.py --plain`.
+- Indian digit grouping in the model for INR, a progress bar in the deck.
+- Demo: Open Graph tags, favicon, mobile layout, keyboard focus styles, deep links to tabs.
+- Makefile, .editorconfig, .gitattributes, CITATION.cff, Dependabot, code of conduct.
+
+### Fixed
+- `scout.py` validates the store country code before making a request.
+
 ## [1.0.0] - 2026-12-10
 
 ### Added
