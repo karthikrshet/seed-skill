@@ -204,6 +204,7 @@ def main(argv=None):
     r.add_argument("--json", action="store_true")
     r.add_argument("--write", action="store_true")
     r.add_argument("--today")
+    r.add_argument("--csv-out", help="also write the ranked list as CSV (for a spreadsheet)")
     c = sub.add_parser("check")
     c.add_argument("csv")
     e = sub.add_parser("edgar")
@@ -239,6 +240,13 @@ def main(argv=None):
                     print("        %s" % w)
                 if x["source_url"]:
                     print("        source: %s" % x["source_url"])
+        if a.csv_out:
+            with open(a.csv_out, "w", newline="", encoding="utf-8") as fh:
+                w = csv.writer(fh)
+                w.writerow(["rank", "tier", "score", "name", "firm", "email", "reasons", "source_url"])
+                for x in ranked:
+                    w.writerow([x["rank"], x["tier"], x["score"], x["name"], x["firm"], x["email"], "; ".join(x["why"]), x["source_url"]])
+            print("wrote " + a.csv_out)
         if a.write:
             os.makedirs("seed", exist_ok=True)
             with open("seed/investors.json", "w") as fh:
