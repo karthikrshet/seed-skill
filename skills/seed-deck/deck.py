@@ -3,6 +3,7 @@
 
     python3 deck.py build [--dir seed] [--theme ink|paper|forest] [--out seed/deck.html]
     python3 deck.py lint  [--dir seed]        # slide-by-slide word counts and missing content
+    python3 deck.py themes                    # list the themes
 
 Reads seed/company.json, and seed/model.json, seed/market-result.json, seed/scout.json and
 seed/metrics.json when present. No external fonts, scripts or images: the file works offline,
@@ -199,11 +200,15 @@ addEventListener('click',e=>go(e.clientX>innerWidth/3?i+1:i-1));go(i);
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Pitch deck generator")
-    ap.add_argument("cmd", choices=["build", "lint"])
+    ap.add_argument("cmd", choices=["build", "lint", "themes"])
     ap.add_argument("--dir", default="seed")
     ap.add_argument("--theme", choices=list(THEMES), default="ink")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
+    if a.cmd == "themes":
+        for name, t in THEMES.items():
+            print("%-8s background %s, accent %s" % (name, t["bg"], t["accent"]))
+        return 0
     try:
         slides, c = slides_from(a.dir)
     except ValueError as exc:
