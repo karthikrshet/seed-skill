@@ -9,7 +9,7 @@ check scans the folders and matches files to checklist items by keywords in the 
 then reports a completeness score weighted by priority (must 3, should 2, nice 1), lists what
 is missing, flags financials older than 90 days, and flags files that look like secrets
 (.env, private keys) that should never go into a data room.
-Exit codes: 0 ok, 2 bad input.
+Exit codes: 0 ok, 1 below --min-score, 2 bad input.
 """
 
 import argparse
@@ -114,6 +114,7 @@ def main(argv=None):
     ap.add_argument("--region", choices=["us", "in"], default="us")
     ap.add_argument("--stage", choices=["seed", "series-a"], default="seed")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--min-score", type=int, help="check: exit 1 when completeness is below this")
     a = ap.parse_args(argv)
     if a.cmd == "init":
         made = 0
@@ -142,9 +143,10 @@ def main(argv=None):
         print("wrote %s/INDEX.md" % a.root)
         return 0
     r = scan(a.root, a.region, a.stage)
+    below = a.min_score is not None and r["score"] < a.min_score
     if a.json:
         print(json.dumps(r, indent=2))
-        return 0
+        return 1 if below else 0
     print("Data room completeness: %d%% (%d files)\n" % (r["score"], r["files"]))
     for prio in ("must", "should", "nice"):
         miss = [i for i in r["items"] if not i["present"] and i["priority"] == prio]
@@ -154,6 +156,9 @@ def main(argv=None):
                 print("  - %s/ %s" % (i["folder"], i["item"]))
     for w in r["warnings"]:
         print("! " + w)
+    if below:
+        print("below the required %d%%" % a.min_score)
+        return 1
     return 0
 
 
