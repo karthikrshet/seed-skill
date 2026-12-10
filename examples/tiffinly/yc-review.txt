@@ -1,6 +1,6 @@
 Readiness: 91/100
 
-one_liner     50  (6 words)
+one_liner     50  (51 chars)
                - Over the 50-character limit (51). Cut words, not meaning.
 what         100  (53 words)
 why_you      100  (37 words)
