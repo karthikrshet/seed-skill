@@ -134,6 +134,11 @@ Priced round: $8,000,000 pre-money, $2,000,000 raised, $10,000,000 post
 
 In Claude you do not need the commands: ask, and the skill runs them.
 
+Handy flags for scripting: `--json` on terms, plan, coach and outreach status; exit-code gates
+with `investors check`, `plan check`, `dataroom check --min-score` and `yc review --min-score`;
+CSV exports with `investors rank --csv-out` and `outreach export`. Run `make all` to lint, test and
+rebuild the example.
+
 ## Why the numbers are trustworthy
 
 Most "AI pitch tools" produce confident-looking numbers nobody can trace. These tools are built
