@@ -27,7 +27,10 @@ h1{font-size:clamp(30px,4.6vw,48px);line-height:1.1;margin:10px 0 12px;letter-sp
 .btn.primary{background:var(--accent);color:#0b1410;border-color:var(--accent)}
 code.inline{font:13px var(--mono);background:var(--panel2);padding:2px 6px;border-radius:6px}
 main{max-width:1120px;margin:0 auto;padding:12px 24px 64px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:28px 0 20px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:28px 0 20px}
+.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap}
+.tab:focus-visible,.seg button:focus-visible,input:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+@media(max-width:560px){header{padding-top:32px}main{padding:8px 16px 48px}.kpis{grid-template-columns:repeat(2,1fr)}}
 .tab{background:none;border:0;color:var(--muted);font:600 14px inherit;padding:10px 14px;cursor:pointer;border-bottom:2px solid transparent;font-family:inherit}
 .tab[aria-selected=true]{color:var(--fg);border-color:var(--accent)}
 .pane{display:none}.pane.on{display:grid;grid-template-columns:330px 1fr;gap:20px}
@@ -189,6 +192,7 @@ const num=id=>parseFloat($(id).value)||0;
 
 /* tabs */
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  history.replaceState(null,"","#"+t.dataset.pane);
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b===t));
   document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="pane-"+t.dataset.pane));
 });
@@ -328,6 +332,7 @@ const SK=[["seed-scout","Competitors' weak points from their own 1-2 star App St
 $("#skills").innerHTML=SK.map(([n,d])=>`<div class="skill"><b>/${n}</b><p>${d}</p></div>`).join("");
 
 runModel();runRound();runWaterfall();runMarket();
+{const h=location.hash.slice(1),t=document.querySelector('.tab[data-pane="'+h+'"]');if(t)t.click()}
 </script>
 </body>
 </html>
